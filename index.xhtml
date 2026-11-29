@@ -209,6 +209,34 @@
                 input.focus();
             }
             );
+			
+            // Virheilmoitukset samalle sivulle: lomake lähetetään fetchillä. Jos palvelin
+            // palauttaa virheet (400), ne näytetään #status-kohdassa eikä sivu vaihdu,
+            // joten käyttäjän täyttämät kentät säilyvät. Palvelin erottaa virheet
+            // toisistaan merkkijonolla <br> (ks. validate_form-kutsu main.py:ssä).
+            const status = document.querySelector("#status");
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                status.replaceChildren();
+                try {
+                    const response = await fetch(form.action, {
+                        method: "POST",
+                        body: new FormData(form),
+                    });
+                    if (response.status === 400) {
+                        (await response.text()).split("<br>").forEach(line => {
+                            status.appendChild(document.createTextNode(line));
+                            status.appendChild(document.createElement("br"));
+                        });
+                    } else if (response.redirected) {
+                        window.location.href = response.url;
+                    } else {
+                        status.textContent = "Tallennus epäonnistui, yritä uudelleen.";
+                    }
+                } catch {
+                    form.submit(); // yhteysvirhe: lähetetään lomake tavallisena lähetyksenä
+                }
+            });
         //]]>
         </script>
     </body>
