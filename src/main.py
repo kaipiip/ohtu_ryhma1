@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from flask import Flask, request, redirect, send_from_directory, render_template, url_for, abort, Response
+from flask import (
+    Flask, request, redirect, send_from_directory, render_template, url_for, abort, Response
+)
 
 from bibtex_formatter import references_to_bibtex
 from reference import Reference, generate_cite_key

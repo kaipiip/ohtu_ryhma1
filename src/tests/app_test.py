@@ -57,6 +57,25 @@ class TestAddReferenceForm(TempStorageTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(len(storage.load_references()), 0)
 
+    def test_errors_are_returned_for_the_page(self):
+        """Kaikki virheilmoitukset palautetaan, jotta sivu voi näyttää ne lomakkeella."""
+        response = self.client.post("/submit", data={
+            "ref-type": "book",
+            "ref-authors": "Robert C. Martin",
+            "ref-title": "Clean Code",
+            "ref-year": "12",
+            "ref-month": "13",
+        })
+        text = response.get_data(as_text=True)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Vuoden pitää olla nelinumeroinen luku", text)
+        self.assertIn("Kuukauden pitää olla luku väliltä 1-12.", text)
+
+    def test_form_has_place_for_errors(self):
+        """Sivulla on #status-kohta, johon virheilmoitukset tulevat."""
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn('id="status"', html)
+
     def test_invalid_year_is_rejected(self):
         """Vuosi, joka ei ole kokonaisluku, estää tallennuksen."""
         response = self.client.post("/submit", data={

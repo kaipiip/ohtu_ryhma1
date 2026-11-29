@@ -178,6 +178,11 @@ a, a:visited {
     color: #cc2e06;
 }
 
+/*Lomakkeen virheilmoitukset*/
+#status {
+    color: #cc2e06;
+}
+
 /*Bibtex-tiedoston latausnapin container (form)*/
 #bibtex-form {
     display: flex;
@@ -209,6 +214,10 @@ a, a:visited {
     /*Viitteen poisto -nappi*/
     .poista-viite > a{
         color: #cc2e06;
+    }
+	
+    #status {
+        color: #ff8a70;
     }
 }
 
