@@ -18,6 +18,17 @@ User story on valmis, kun:
 - koodi läpäisee pylintin
 - muutos on katselmoitu pull requestissa ja yhdistetty mainiin
 
+## Hyväksymiskriteerit
+
+User storyjen hyväksymiskriteerit on kirjattu Robot Framework -syntaksilla ja ne ajetaan automaattisesti:
+
+- [Viitteen lisäys lomakkeella](src/tests/viitteen_lisays.robot)
+- [Viitteiden listaus luettavassa muodossa](src/tests/viitteiden_listaus.robot)
+- [BibTeX-tiedoston luonti](src/tests/bibtex_tiedosto.robot)
+- [Viitteen muokkaus ja poisto](src/tests/viitteen_muokkaus_ja_poisto.robot)
+
+Ajo: `uv run robot src/tests` (tulokset tulevat tiedostoon `report.html`).
+
 ## Asennus ja käyttö
 1. Kloonaa repositorio ja siirry projektikansioon
 2. Asenna riippuvuudet: `uv sync`
