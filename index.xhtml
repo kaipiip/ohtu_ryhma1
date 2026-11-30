@@ -24,14 +24,14 @@
                     <fieldset id="shared-attributes">
                         <p class="title">
                             <label for="ref-title">Otsikko</label>
-                            <input type="text" id="ref-title" name="ref-title" required="required" value="{{ ref.title if ref else ''}}"/>
+                            <input type="text" id="ref-title" name="ref-title" value="{{ ref.title if ref else ''}}"/>
                         </p>
                         <div class="author">
                             <label for="authors-container">Kirjoittajat</label>
                             <span id="authors-container">
                                 {% for author in (ref.author if ref and ref.author else ['']) %}
                                 <p class="author-row">
-                                    <input type="text" id="ref-author-{{ loop.index }}" name="ref-authors" required="required" value="{{ author }}"/>
+                                    <input type="text" id="ref-author-{{ loop.index }}" name="ref-authors" value="{{ author }}"/>
                                 </p>
                                 {% endfor %}
                             </span>
@@ -39,7 +39,7 @@
                         </div>
                         <p class="date">
                             <label for="ref-year">Vuosi</label>
-                            <input type="text" id="ref-year" name="ref-year" required="required" value="{{ ref.year if ref else ''}}"/>
+                            <input type="text" id="ref-year" name="ref-year" value="{{ ref.year if ref else ''}}"/>
                             <label for="ref-month">Kuukausi</label>
                             <input type="text" id="ref-month" name="ref-month" value="{{ ref.month if ref else ''}}"/>
                             <label for="ref-day">Päivä</label>
@@ -165,17 +165,15 @@
                 </tr>
                 {% endfor %}
             </table>
+<!-- BibTeX-vienti, nappi näkyy vain jos viitteitä on listattu -->
+            <form action="/bibtex/download" method="get" id="bibtex-form">
+                <button type="submit">Lataa BibTeX-tiedosto</button>
+            </form>
             {% else %}
             <p class="listaus">Ei vielä viitteitä.</p>
             {% endif %}
         </div>
-
-<!-- BibTeX-vienti -->
-        <form action="/bibtex/download" method="get" id="bibtex-form">
-            <button type="submit">Luo BibTeX-tiedosto</button>
-        </form>
-
-    <!-- Skripteissä on lomakkeen tarpeettomat kentät piilottava koodi ja
+<!-- Skripteissä on lomakkeen tarpeettomat kentät piilottava koodi ja
      toiminnallisuus kirjoittajakentän lisäykselle -->
         <script>
         //<![CDATA[
