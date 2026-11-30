@@ -32,7 +32,9 @@ def edit_ref(ref_id):
     ref = storage.get_reference(ref_id)
     if ref is None:
         abort(404)
-    return render_template("index.xhtml", ref=ref, types=TYPE_MAP)
+    references = storage.load_references()
+    rows = [(ref, format_reference(ref)) for ref in references]
+    return render_template("index.xhtml", rows=rows, types=TYPE_MAP, ref=ref)
 
 @app.route("/<ref_id>", methods=["POST"])
 def update_ref(ref_id):
