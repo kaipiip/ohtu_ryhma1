@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from flask import (
-    Flask, request, redirect, send_from_directory, render_template, url_for, abort, Response
+    Flask, request, redirect, send_from_directory, render_template, abort, Response
 )
 
 from bibtex_formatter import references_to_bibtex
@@ -27,7 +27,7 @@ TYPE_MAP = {
     "unspecified": ("unspecified","Muu"),
 }
 
-@app.route("/<ref_id>")
+@app.route("/edit_ref?<ref_id>")
 def edit_ref(ref_id):
     """Vie muokattavaksi valitun viitteen kentät lomakkeelle"""
     ref = storage.get_reference(ref_id)
@@ -35,9 +35,9 @@ def edit_ref(ref_id):
         abort(404)
     references = storage.load_references()
     rows = [(ref, format_reference(ref)) for ref in references]
-    return render_template("index.xhtml", rows=rows, types=TYPE_MAP, ref=ref)
+    return render_template("index.xhtml", rows=rows, ref=ref, types=TYPE_MAP)
 
-@app.route("/<ref_id>", methods=["POST"])
+@app.post("/update_ref/<ref_id>")
 def update_ref(ref_id):
     """Päivittää valitun vitteen tietokannassa"""
     # TO-DO viitteen päivitys tietokannassa
@@ -68,7 +68,7 @@ def update_ref(ref_id):
 
     storage.update_reference(ref_id, reference)
 
-    return redirect(url_for("list_references"))
+    return redirect("/")
 
 @app.route("/remove_ref/<ref_id>")
 def remove_ref(ref_id):
@@ -85,6 +85,13 @@ def list_references():
         references = sort_by_year(references, year_order)
     rows = [(ref, format_reference(ref)) for ref in references]
     return render_template("index.xhtml", rows=rows, types=TYPE_MAP, year_order=year_order)
+
+
+# TO-DO: OSUMIEN HAKU FILTTERIEN/JÄRJESTYKSEN PERUSTEELLA:
+@app.route("/filter_and_sort")
+def filter_and_sort():
+    """TO DO"""
+
 
 @app.get("/tyyli.css")
 def style():

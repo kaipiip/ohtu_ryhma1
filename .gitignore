@@ -12,8 +12,6 @@ htmlcov/
 
 .venv/
 
-src/testiserver.py
-demofile.txt
 report.html
 log.html
 output.xml
