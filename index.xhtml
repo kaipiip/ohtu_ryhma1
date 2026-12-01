@@ -124,17 +124,17 @@
         
 <!--Lomake loppuu ja listaus alkaa tästä-->
         <div id="lista">
-            {% if rows %}
-            <div id="lajittelu_ja_suodatus">
-                <select id="arrange-year" name="arrange-year">
-                    <option id="laskeva">Uusimmasta vanhimpaan</option>
-                    <option id="nouseva">Vanhimmasta uusimpaan</option>
+            <form id="lajittelu_ja_suodatus" method="get" action="/">
+                <select id="arrange-year" name="arrange-year" onchange="this.form.submit()">
+                    <option value="">Lajittele vuoden mukaan</option>
+                    <option value="desc" {% if year_order == 'desc' %}selected="selected"{% endif %}>Uusimmasta vanhimpaan</option>
+                    <option value="asc" {% if year_order == 'asc' %}selected="selected"{% endif %}>Vanhimmasta uusimpaan</option>
                 </select>
-                <select id="arrange-writer" name ="arrange-writer">
+                <select id="arrange-writer" name="arrange-writer">
                     <option id="a-z">A-Ö</option>
                     <option id="z-a">Ö-A</option>
                 </select>
-            </div>
+            </form>
             <table id="taulukko">
                 <tr>
                     <th></th>
