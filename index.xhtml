@@ -124,6 +124,7 @@
         
 <!--Lomake loppuu ja listaus alkaa tästä-->
         <div id="lista">
+            {% if rows %}
             <form id="lajittelu_ja_suodatus" method="get" action="/">
                 <select id="arrange-year" name="arrange-year" onchange="this.form.submit()">
                     <option value="">Lajittele vuoden mukaan</option>
