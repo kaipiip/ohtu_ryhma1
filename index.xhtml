@@ -131,9 +131,10 @@
             {% if rows %}
             <form action="/filter_and_sort" method="get" id="lajittelu_ja_suodatus">
                 <p class="arrange-control">
-                    <select id="arrange-year" name="arrange-year">
-                        <option id="laskeva" value="desc">Uusimmasta vanhimpaan</option>
-                        <option id="nouseva" value="asc">Vanhimmasta uusimpaan</option>
+                    <select id="arrange-year" name="arrange-year" onchange="this.form.submit()">
+                        <option value="">Lajittele vuoden mukaan</option>
+                        <option value="desc" {% if year_order == 'desc' %}selected="selected"{% endif %}>Uusimmasta vanhimpaan</option>
+                        <option value="asc" {% if year_order == 'asc' %}selected="selected"{% endif %}>Vanhimmasta uusimpaan</option>
                     </select>
                 </p>
                 <p class="arrange-control">

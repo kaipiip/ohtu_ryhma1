@@ -10,6 +10,7 @@ from bibtex_formatter import references_to_bibtex
 from reference import Reference, generate_cite_key
 from reference_formatter import format_reference
 from validation import validate_form
+from sorting import sort_by_year
 import storage
 
 
@@ -79,8 +80,11 @@ def remove_ref(ref_id):
 def list_references():
     """Näyttää kaikki tallennetut viitteet ja lomakkeen."""
     references = storage.load_references()
+    year_order = request.args.get("arrange-year", "")
+    if year_order in ("asc", "desc"):
+        references = sort_by_year(references, year_order)
     rows = [(ref, format_reference(ref)) for ref in references]
-    return render_template("index.xhtml", rows=rows, types=TYPE_MAP)
+    return render_template("index.xhtml", rows=rows, types=TYPE_MAP, year_order=year_order)
 
 
 # TO-DO: OSUMIEN HAKU FILTTERIEN/JÄRJESTYKSEN PERUSTEELLA:
