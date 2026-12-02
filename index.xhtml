@@ -188,6 +188,11 @@
             {% else %}
             <p class="listaus">Ei vielä viitteitä.</p>
             {% endif %}
+<!-- BibTeX-tuonti nappi -->
+            <form action="/bibtex/import" method="post" enctype="multipart/form-data" id="bibtex-import-form">
+                <input type="file" name="bibfile" accept=".bib" required="required" />
+                <button type="submit">Tuo BibTeX-tiedosto</button>
+            </form>
         </div>
 <!-- Skripteissä on lomakkeen tarpeettomat kentät piilottava koodi ja
      toiminnallisuus kirjoittajakentän lisäykselle -->
