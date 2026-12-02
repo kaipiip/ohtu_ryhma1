@@ -7,6 +7,7 @@ from flask import (
 )
 
 from bibtex_formatter import references_to_bibtex
+from bibtex_parser import parse_bibtex
 from reference import Reference, generate_cite_key
 from reference_formatter import format_reference
 from validation import validate_form
@@ -150,6 +151,28 @@ def bibtex_download():
         headers={"Content-Disposition": "attachment; filename=viitteet.bib"},
     )
 
+
+@app.post("/bibtex/import")
+def bibtex_import():
+    """Tuo viitteet ladatusta .bib-tiedostosta."""
+    file = request.files.get("bibfile")
+    if file is None or file.filename == "":
+        return "Valitse .bib-tiedosto.", 400
+
+    try:
+        text = file.read().decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return "Tiedosto ei ole UTF-8-muotoinen.", 400
+
+    existing = storage.load_references()
+    known_keys = {ref.cite_key for ref in existing}
+    for ref in parse_bibtex(text):
+        if ref.cite_key not in known_keys:
+            existing.append(ref)
+            known_keys.add(ref.cite_key)
+    storage.save_references(existing)
+
+    return redirect("/")
 
 def main():
     """Käynnistää sovelluksen."""

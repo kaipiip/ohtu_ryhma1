@@ -5,6 +5,7 @@ description = "Ohjelmistotuotanto s2026, ryhmä 1 työ"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "bibtexparser>=1.4,<2",
     "flask>=3.1.3",
 ]
 
