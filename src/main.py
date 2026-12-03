@@ -11,7 +11,7 @@ from bibtex_parser import parse_bibtex
 from reference import Reference, generate_cite_key
 from reference_formatter import format_reference
 from validation import validate_form
-from sorting import sort_by_year
+from sorting import sort_by_year, sort_by_author
 import storage
 
 
@@ -81,17 +81,29 @@ def remove_ref(ref_id):
 def list_references():
     """Näyttää kaikki tallennetut viitteet ja lomakkeen."""
     references = storage.load_references()
-    year_order = request.args.get("arrange-year", "")
-    if year_order in ("asc", "desc"):
-        references = sort_by_year(references, year_order)
+
     rows = [(ref, format_reference(ref)) for ref in references]
-    return render_template("index.xhtml", rows=rows, types=TYPE_MAP, year_order=year_order)
+    return render_template("index.xhtml", rows=rows, types=TYPE_MAP)
 
 
 # TO-DO: OSUMIEN HAKU FILTTERIEN/JÄRJESTYKSEN PERUSTEELLA:
 @app.route("/filter_and_sort")
 def filter_and_sort():
-    """TO DO"""
+    """Järjestää viitteet julkaisuvuoden tai kirjoittajan mukaan
+    nousevaan tai laskevaan järjestykseen, tai 
+    (--TO DO!--)
+    suodattaa viitteet hakusanalla)"""
+    references = storage.load_references()
+
+    sorting_order = request.args.get("arrange", "")
+    if sorting_order in ("asc", "desc"):
+        references = sort_by_year(references, sorting_order)
+
+    if sorting_order in ("a-z", "z-a"):
+        references = sort_by_author(references, sorting_order)
+
+    rows = [(ref, format_reference(ref)) for ref in references]
+    return render_template("index.xhtml", rows=rows, types=TYPE_MAP, sorting_order=sorting_order)
 
 
 @app.get("/tyyli.css")
