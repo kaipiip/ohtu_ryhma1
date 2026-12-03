@@ -131,16 +131,15 @@
             {% if rows %}
             <form action="/filter_and_sort" method="get" id="lajittelu_ja_suodatus">
                 <p class="arrange-control">
-                    <select id="arrange-year" name="arrange-year" onchange="this.form.submit()">
-                        <option value="">Lajittele vuoden mukaan</option>
-                        <option value="desc" {% if year_order == 'desc' %}selected="selected"{% endif %}>Uusimmasta vanhimpaan</option>
-                        <option value="asc" {% if year_order == 'asc' %}selected="selected"{% endif %}>Vanhimmasta uusimpaan</option>
-                    </select>
-                </p>
-                <p class="arrange-control">
-                    <select id="arrange-writer" name ="arrange-writer">
-                        <option id="a-z" value="a-z">A-Ö</option>
-                        <option id="z-a" value="z-a">Ö-A</option>
+                    <select id="arrange" name="arrange" onchange="this.form.submit()">
+                        <optgroup label="Lajittele vuoden mukaan">
+                            <option value="desc" {% if sorting_order == 'desc' %}selected="selected"{% endif %}>Uusimmasta vanhimpaan</option>
+                            <option value="asc" {% if sorting_order == 'asc' %}selected="selected"{% endif %}>Vanhimmasta uusimpaan</option>
+                        </optgroup>
+                        <optgroup label="Lajittele kirjoittajan mukaan">
+                            <option value="a-z" {% if sorting_order == 'a-z' %}selected="selected"{% endif %}>A-Ö</option>
+                            <option value="z-a" {% if sorting_order == 'z-a' %}selected="selected"{% endif %}>Ö-A</option>
+                        </optgroup>
                     </select>
                 </p>
                 <p class="container-search">
@@ -289,7 +288,7 @@
 
             // Lisätään kuuntelu lajittelun pudotusvalikoille, 
             // järjestetään luettelo arvon muuttuessa
-            document.querySelectorAll("#lajittelu_ja_suodatus select").forEach(function (select) {
+            document.querySelectorAll(".arrange-control").forEach(function (select) {
                 select.addEventListener("change", function () {
                     select.form.requestSubmit();
                 });
