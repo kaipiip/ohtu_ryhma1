@@ -160,7 +160,7 @@
                 <p class="container-search">
                     <span class="search-input-box">
                         <input type="search" placeholder="Suodata hakusanalla" id="search-input" name="query" value="{{ query }}" />
-                        <button type="submit" id="search-button">Hae</button>
+                        <button type="button" id="search-button">Hae</button>
                     </span>
                     <span class="clear-button-box">
                         <button type="button" id="search-clear-button">Nollaa haku</button>
@@ -209,6 +209,7 @@
         //<![CDATA[
             const form = document.querySelector("#add-ref-form");
             const typeSelect = document.querySelector("#ref-type");
+            const rows = document.querySelectorAll("#taulukko tr.viite");
             
             // Käydään läpi kaikki fieldsettien data-type, asetetaan ne näkyviiin joissa 
             // vastaava on valittuna pudotusvalikosta, muut piilotetaan ja niiden kentät disabloidaan
@@ -219,6 +220,18 @@
                 fs.disabled = !active;
             });
             }
+            // Suodattaa viitelistan hakukentän sisällön perusteella
+            // näyttää rivit, joiden tekstissä hakusana esiintyy, ja piilottaa muut
+            // tyhjä hakusana näyttää kaikki rivit
+            function runSearch() {
+                const search = searchField.value.trim().toLowerCase();
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    const matches = text.includes(search);
+                    row.hidden = !matches;
+                });
+            }
+            
             typeSelect.addEventListener("change", updateFields);
             updateFields();
 
@@ -278,7 +291,9 @@
 
             //Kuuntelu hakukentälle, piilotetaan tyhjennysnappi tarvittaessa, 
             //lisätään tyhjennysnappiin suodatuksen resetointi
-            const searchField = document.querySelector("#search-input")
+            //päivitetään viitelistaa, kun hae nappia tai entteriä painetaan syötekentässä
+            const searchField = document.querySelector("#search-input");
+            const searchButton = document.querySelector("#search-button");
             const clearSearchButton = document.querySelector("#search-clear-button");
             var inactive = searchField.value.trim() === "";
             clearSearchButton.hidden = inactive;
@@ -294,7 +309,15 @@
                 clearSearchButton.disabled = "disabled";
                 searchField.focus();
                 location.href='/'
+            }); 
+            searchButton.addEventListener("click", runSearch);
+            searchField.addEventListener("keydown", (event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    runSearch();
+                }
             });
+
 
             // Lisätään kuuntelu lajittelun pudotusvalikoille, 
             // järjestetään luettelo arvon muuttuessa
