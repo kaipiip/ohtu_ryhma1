@@ -7,6 +7,7 @@ tallennetaan väliaikaiseen tiedostoon, joten oikeaan viitteet.json-tiedostoon
 ei koskea.
 """
 import html
+import io
 import re
 import shutil
 import tempfile
@@ -78,6 +79,34 @@ class ReferenceLibrary:
         actual = self._get_response().status_code
         if actual != int(expected):
             raise AssertionError(f"Tilakoodi oli {actual}, odotettiin {expected}.")
+
+    def import_bibtex(self, content, filename="viitteet.bib"):
+        """Tuo viitteet BibTeX-tiedostosta, jonka sisältö annetaan tekstinä."""
+        data = {"bibfile": (io.BytesIO(content.encode("utf-8")), filename)}
+        self._response = self._client.post(
+            "/bibtex/import", data=data, content_type="multipart/form-data",
+            follow_redirects=True,
+        )
+
+    def import_without_file(self):
+        """Yrittää tuontia ilman valittua tiedostoa."""
+        self._response = self._client.post(
+            "/bibtex/import", data={}, content_type="multipart/form-data",
+            follow_redirects=True,
+        )
+
+    def get_page_source(self):
+        """Palauttaa viimeisen vastauksen sisällön tekstinä."""
+        return self._get_response().get_data(as_text=True)
+
+    def reference_should_be_listed_before(self, first, second):
+        """Tarkistaa, että ensimmäinen teksti on sivulla ennen toista."""
+        body = self._page_text()
+        for text in (first, second):
+            if text not in body:
+                raise AssertionError(f"Sivulta puuttuu teksti {text!r}.")
+        if body.index(first) > body.index(second):
+            raise AssertionError(f"{first!r} pitäisi olla listassa ennen tekstiä {second!r}.")
 
     def page_should_contain(self, text):
         """Tarkistaa, että viimeisen vastauksen tekstissä on annettu teksti."""
