@@ -34,7 +34,7 @@ class TestSorting(unittest.TestCase):
         )
 
     def test_empty_list(self):
-        """Tyhjän listan lajittelu palauttaa tyhjän listan."""
+        """Tyhjän listan vuoden lajittelu palauttaa tyhjän listan."""
         self.assertEqual(sort_by_year([]), [])
 
     def test_author_a_to_z(self):
@@ -52,8 +52,5 @@ class TestSorting(unittest.TestCase):
         )
 
     def test_author_empty_list(self):
-        """Tyhjän listan kirjoittajalajittelu palauttaa tyhjän listan."""
+        """Tyhjän listan kirjoittajan lajittelu palauttaa tyhjän listan."""
         self.assertEqual(sort_by_author([]), [])
-    
-
-    
