@@ -34,7 +34,7 @@ Lähetä Lomake
 
 Tallenna Muokkaus Viitteelle
     [Arguments]    ${viiteavain}
-    Submit Form    /${viiteavain}
+    Submit Form    /update_ref/${viiteavain}
 
 Lisää Kirja
     [Documentation]    Lisää kirjan lomakkeella.

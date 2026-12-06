@@ -26,6 +26,8 @@ User storyjen hyväksymiskriteerit on kirjattu Robot Framework -syntaksilla ja n
 - [Viitteiden listaus luettavassa muodossa](src/tests/viitteiden_listaus.robot)
 - [BibTeX-tiedoston luonti](src/tests/bibtex_tiedosto.robot)
 - [Viitteen muokkaus ja poisto](src/tests/viitteen_muokkaus_ja_poisto.robot)
+- [BibTeX-tiedoston tuonti](src/tests/bibtex_tuonti.robot)
+- [Viitelistan lajittelu ja haku](src/tests/viitteiden_lajittelu_ja_haku.robot)
 
 Ajo: `uv run robot src/tests` (tulokset tulevat tiedostoon `report.html`).
 
