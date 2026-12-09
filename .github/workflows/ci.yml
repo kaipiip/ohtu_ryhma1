@@ -25,3 +25,5 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: Pylint
         run: uv run pylint src
+      - name: Robot-testit
+        run: uv run robot src/tests
