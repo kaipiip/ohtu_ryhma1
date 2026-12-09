@@ -37,3 +37,6 @@ Ajo: `uv run robot src/tests` (tulokset tulevat tiedostoon `report.html`).
 3. Käynnistä sovellus: `uv run python src/main.py`
 4. Avaa selaimessa http://127.0.0.1:5000
 
+## Päätös raportti
+
+Raportti: [Projektin raportti](raportti.md)
