@@ -30,6 +30,7 @@ Teimme lokaalin selainsovelluksen BibTeX-lähdeviitteiden hallintaan LaTeX-dokum
 - CI, Robot-testit ja muu infra laitetaan kuntoon heti sprintin alussa.
 - Pull requestia ei yhdistetä, ennen kuin CI on vihreä.
 - Pienempiä pull requesteja, koska ne on helpompi tarkastaa.
+- Huomasimme aikataulutuksen tärkeyden ja että se kannattaa tehdä ajoissa, siitäkin huolimatta että sovitus muuhun elämään (toiset kurssit ym) voi olla vaikeaa
 
 ## Mitä opimme
 
@@ -38,3 +39,9 @@ Opimme, miten Scrum toimii käytännössä: user storyt, sprintin suunnittelu, b
 Olisimme halunneet oppia enemmän sovelluksen viemisestä verkkoon.
 
 Turhalta tuntui välillä tuntien päivittäminen burndowniin, kun taskit olivat pieniä. Lopussa siitä kuitenkin näki hyvin, missä kohtaa työ oli kasautunut viikon loppuun.
+
+Viikon mittainen sprintti on todella tiukka, varsinkin jos oletettaisiin että la-su ei tarvitse vastata viesteihin.
+
+## Asiakkaan kanssa toimiminen
+
+Opimme, että asiakas ei aina tiedä mitä tarkalleen haluaa tilattavalta työltä ja saattaa olla vastaanottavainen kaikkiin ideoihin mitä tarjotaan. Asiakkaan kanssa toimiminen helpottuu, jos hänestä saadaan tiristettyä konkreettisia toiveita ja jopa kritiikkiä.
