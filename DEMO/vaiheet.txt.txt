@@ -1,0 +1,13 @@
+1.	Avaa selainnäkymä
+a.	Tee lyhyt kierros lomakkeen toiminnoista
+2.	Uploadataan alkuperäinen bibtex tiedosto
+3.	Lisätään lähde Book, Campbell
+4.	Lisätään lähde
+5.	Campbell-lähteessä sivunumerot ovat väärin, korjataan ne
+6.	Toinen Sender-lähde on ylimääräinen, poistetaan se
+7.	Lajitellaan ääkkösten mukaan
+8.	Lajitellaan vuoden mukaan
+9.	Haetaan hakusanoillla ”article” ja ”campbell”
+10.	Downloadataan muutettu bibtex-tiedosto
+11.	Suljetaan ohjelma
+12.	Avataan uudelleen ja todetaan että lähteet on säilytetty välimuistissa
