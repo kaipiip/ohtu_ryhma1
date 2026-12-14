@@ -1,8 +1,7 @@
 1.	Avaa selainnäkymä
 a.	Tee lyhyt kierros lomakkeen toiminnoista
 2.	Uploadataan alkuperäinen bibtex tiedosto
-3.	Lisätään lähde Book, Campbell
-4.	Lisätään lähde
+3.	Lisätään lähde Book: "Biology", Campbell, N. and Urry, L. 2020. Pearson, NY.
 5.	Campbell-lähteessä sivunumerot ovat väärin, korjataan ne
 6.	Toinen Sender-lähde on ylimääräinen, poistetaan se
 7.	Lajitellaan ääkkösten mukaan
