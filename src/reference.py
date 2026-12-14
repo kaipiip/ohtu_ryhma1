@@ -37,5 +37,4 @@ class Reference:  # pylint: disable=too-many-instance-attributes
     doi: str = ""
     url: str = ""
     address: str = ""
-    conference: str = ""
-    city: str = ""
+    note: str = ""

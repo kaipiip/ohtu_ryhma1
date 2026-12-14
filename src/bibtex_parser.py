@@ -40,5 +40,6 @@ def parse_bibtex(text: str) -> list[Reference]:
             doi=entry.get("doi", ""),
             url=entry.get("url", ""),
             address=entry.get("address", entry.get("location", "")),
+            note=entry.get("note", ""),
         ))
     return references
