@@ -25,7 +25,7 @@ TYPE_MAP = {
     "article": ("article","Artikkeli"),
     "inproceedings": ("inproceedings","Konferenssijulkaisu"),
     "web": ("web","Web-sivu"),
-    "unspecified": ("unspecified","Muu"),
+    "misc": ("misc","Muu"),
 }
 
 @app.route("/edit_ref?<ref_id>")
@@ -58,13 +58,15 @@ def update_ref(ref_id):
         year=year,
         month=form.get("ref-month", "").strip(),
         journal=form.get("ref-journal", "").strip(),
-        booktitle=form.get("ref-conference", "").strip(),
+        booktitle=form.get("ref-booktitle", "").strip(),
         publisher=form.get("ref-publisher", "").strip(),
+        address=form.get("ref-address", "").strip(),
         volume=form.get("ref-volume", "").strip(),
         number=form.get("ref-issue", "").strip(),
         pages=form.get("ref-pages", "").strip(),
         doi=form.get("ref-doi", "").strip(),
         url=form.get("ref-url", "").strip(),
+        note=form.get("ref-note", "").strip(),
     )
 
     storage.update_reference(ref_id, reference)
@@ -75,7 +77,7 @@ def update_ref(ref_id):
 def remove_ref(ref_id):
     """Poistaa valitun viitteen tietokannasta"""
     storage.remove_reference(ref_id)
-    return redirect("/")
+    return redirect("/#lista")
 
 @app.get("/")
 def list_references():
@@ -131,14 +133,15 @@ def submit():
         year=year,
         month=form.get("ref-month", "").strip(),
         journal=form.get("ref-journal", "").strip(),
-        booktitle=form.get("ref-conference", "").strip(),
+        booktitle=form.get("ref-booktitle", "").strip(),
         publisher=form.get("ref-publisher", "").strip(),
+        address=form.get("ref-address", "").strip(),
         volume=form.get("ref-volume", "").strip(),
         number=form.get("ref-issue", "").strip(),
         pages=form.get("ref-pages", "").strip(),
         doi=form.get("ref-doi", "").strip(),
         url=form.get("ref-url", "").strip(),
-        address=form.get("ref-city", "").strip(),
+        note=form.get("ref-note", "").strip(),
     )
     storage.add_reference(reference)
 
